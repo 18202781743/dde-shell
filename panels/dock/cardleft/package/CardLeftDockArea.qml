@@ -23,7 +23,8 @@ AppletDockItem {
     readonly property int adaptiveCardLeftWidth: 150 + Math.max(0, dockSize / 4)
 
     dockOrder: 5
-    shouldVisible: fashionMode && pageCount > 0
+    // Reserve space as soon as cards arrive, before their pages are sorted asynchronously.
+    shouldVisible: fashionMode && sourceCount > 0
     readonly property int pageCount: sortedCards.count
     property bool contentHovered: false
     readonly property bool effectiveHovered: rootHoverHandler.hovered || contentHovered
